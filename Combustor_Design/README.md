@@ -1,6 +1,6 @@
 # Combustor design: parametric CadQuery model
 
-`combustor_model.py` builds a reference model of the propane combustor (ground test, 304 stainless,
+[`scripts/combustor_model.py`](../scripts/combustor_model.py) builds a reference model of the propane combustor (ground test, 304 stainless,
 made from standard tube, pipe and flanges) and exports STEP files to import into Fusion 360 as a
 reference. Dimensions are in mm.
 
@@ -15,10 +15,10 @@ CadQuery needs Python 3.10–3.12:
 cd Combustor_Design
 uv venv --python 3.11 .venv          # or: python3.11 -m venv .venv
 uv pip install -r requirements.txt   # or: .venv/bin/pip install -r requirements.txt
-.venv/bin/python combustor_model.py
+.venv/bin/python ../scripts/combustor_model.py
 ```
 
-It runs in about 10 s, prints the check table and the generated files, and writes everything to `output/`.
+It runs in about 10 s, prints the check table and the generated files, and writes everything to `Combustor_Design/output/`.
 Every input is set in the `PARAMETERS` block at the top of the script.
 
 ## Outputs (`output/`)

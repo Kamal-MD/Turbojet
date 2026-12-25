@@ -11,17 +11,20 @@ Frame (all dimensions in mm):
     the compressor inlet stub points along +Z
     hole angles are measured about X, from +Z toward +Y
 
-Run:  python combustor_model.py        (outputs go to ./output/)
+Run:  python combustor_model.py        (outputs go to ../Combustor_Design/output/)
 """
 
 import csv
 import math
+import sys
 from itertools import combinations
 from pathlib import Path
 
 import cadquery as cq
 
-OUT = Path(__file__).resolve().parent / "output"
+DESIGN_DIR = Path(__file__).resolve().parent.parent / "Combustor_Design"
+OUT = DESIGN_DIR / "output"
+sys.path.insert(0, str(DESIGN_DIR))   # verify_step.py lives there
 
 # =============================================================================
 # PARAMETERS
@@ -754,7 +757,7 @@ def main():
     print(verify)
     print("\nGenerated files:")
     for f in sorted(OUT.iterdir()):
-        print(f"  output/{f.name:28} {f.stat().st_size / 1024:8.1f} kB")
+        print(f"  Combustor_Design/output/{f.name:28} {f.stat().st_size / 1024:8.1f} kB")
 
 
 if __name__ == "__main__":

@@ -72,7 +72,7 @@ primary and secondary results are unchanged.
 
 ## Combustion chamber geometry *(new, 2026-10-29)*
 
-Built by `Combustor_Design/combustor_model.py` (CadQuery), which exports every part as STEP, the
+Built by [`scripts/combustor_model.py`](scripts/combustor_model.py) (CadQuery), which exports every part as STEP, the
 assembly, the air volume for CFD, and `parameters.csv` with every dimension. The script and its outputs
 are the source of truth for the geometry; Fusion 360 is used to view, check and draw from the STEP files.
 The script was written by Claude Code under my direction: I set the design, made every decision, and
