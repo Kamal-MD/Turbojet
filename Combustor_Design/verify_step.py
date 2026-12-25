@@ -13,7 +13,6 @@ run on its own:  python verify_step.py
 """
 
 import math
-import sys
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -98,7 +97,6 @@ def verify_outputs(out_dir, rows, bolt_angles, bolt_hole_d, x_bolt, parts):
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
     import combustor_model as m
     parts = {n: build() for n, build in m.PART_BUILDERS}
     print(verify_outputs(m.OUT, m.ROWS, m.BOLT_ANGLES, m.bolt_hole_d, m.x_bolt, parts))
